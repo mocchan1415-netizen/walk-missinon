@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>散歩ミッション生成機</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
+      background: #f5f7fa;
+      text-align: center;
+      padding: 30px;
+    }
+    h1 {
+      margin-bottom: 20px;
+    }
+    #mission {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 20px auto;
+      max-width: 400px;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+    button {
+      font-size: 16px;
+      padding: 10px 18px;
+      margin: 10px;
+      border: none;
+      border-radius: 8px;
+      background: #4a90e2;
+      color: white;
+      cursor: pointer;
+    }
+    button:active {
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚶‍♂️ 散歩ミッション</h1>
+
+  <div id="mission">
+    ボタンを押してミッションを生成しよう
+  </div>
+
+  <button onclick="generateMission()">生成</button>
+  <button onclick="generateMission()">再ロール</button>
+
+  <script>
+    const walkCounts = [300, 500, 800, 1000, 1200];
+    const findThings = ["青いもの", "赤いもの", "自販機", "信号", "犬"];
+    const findCounts = [1, 2, 3];
+    const passPlaces = ["公園", "コンビニ", "交差点", "横断歩道", "日陰"];
+
+    function randomFrom(array) {
+      return array[Math.floor(Math.random() * array.length)];
+    }
+
+    function generateMission() {
+      const steps = randomFrom(walkCounts);
+      const thing = randomFrom(findThings);
+      const thingCount = randomFrom(findCounts);
+      const place = randomFrom(passPlaces);
+
+      const text = `
+        <strong>今日のミッション</strong><br><br>
+        ・${steps}歩 歩く<br>
+        ・${thing}を ${thingCount}個 見つける<br>
+        ・${place}を通る<br><br>
+        ※途中で帰ってもOK
+      `;
+
+      document.getElementById("mission").innerHTML = text;
+    }
+  </script>
+
+</body>
+</html>
